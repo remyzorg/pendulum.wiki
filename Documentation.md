@@ -53,7 +53,7 @@ end
 ```
 
 * `||` and `;` has the same precedence than in OCaml, particularly :
- * Both are weaker than function calls so `loop pause || loop pause` and `loop pause ; loop pause` are syntactically corrects and does what you expect
+ * Both are weaker than function calls so `loop pause || loop pause` and `loop pause ; loop pause` are syntactically corrects and do what you expect
  * `;` is weaker than `||` so :
 ```ocaml
 loop
