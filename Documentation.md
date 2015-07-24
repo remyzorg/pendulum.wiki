@@ -81,7 +81,7 @@ is equivalent to
 
 ## The syntax extension code entry
 
-The syntax extension in called from a standard OCaml code by tagging a `let` with `%sync`
+The syntax extension in called from OCaml code by tagging a `let` with `%sync`
 
 ```ocaml
 let%sync my_machine = (* pendulum program *)
