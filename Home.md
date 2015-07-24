@@ -14,12 +14,6 @@ The core language is completely compatible with vanilla OCaml compiler.
 
 **Please do not use pendulum for now, as it is an early prototype**
 
-
-# Documentation
-
-see a slight [documentation](pendulum_doc) and notes
-taken about [compiling to Esterel](esterel_grc_doc) graph's code.
-
 # TODO
 
 * Documentation :
