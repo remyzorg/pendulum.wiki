@@ -177,9 +177,9 @@ And eventually call the `step` in the for loop :
 let () = 
   let (set_s1, set_s1), step = hw_loop ((), ()) in
   for i = 0 to 9 do
-    if i mod 2 = then set_s1    (* s1 is present only on even i *)
-    else set_s2;                (* s2 is present only on odd i *)
-    if i mod 5 = 0 then set_s1; (* if i is a multiple of 5 then both are presents *)
+    if i mod 2 = then set_s1 ()    (* s1 is present only on even i *)
+    else set_s2 ();                (* s2 is present only on odd i *)
+    if i mod 5 = 0 then set_s1 (); (* if i is a multiple of 5 then both are presents *)
     ignore (step ())
   done
 ```
