@@ -98,7 +98,7 @@ Calling `my_machine ( ... )` will create one particular instantiation
 of this reactive program description, represented by a couple of two values :
 
 * first one is the tuple of setters of inputs arguments : 
-* the second one is the *step* or *moving forward* function with executes one
+* the second one is the *step*  (*moving forward* or *run*) function which executes one
   instant of the reactive program instatiation.
 
 ## Quick example
