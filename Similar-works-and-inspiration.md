@@ -11,6 +11,6 @@ Hop and HipHop [4]
 1. Dimitri Potop-Butucaru, Gerard Berry. **Compiling Esterel**. p145-173. Springer, Berlin, 2007.
 2. Gerard Berry. **The constructive semantic of pure Esterel**. 1999.
 3. Louis Mandel, Marc Pouzet. **Reactiveml : A reactive extension to ML**. ACM, Lisbon, 2005.
-4. Gérard Berry, Cyprien Nicolas and Manuel Serrano. **HipHop : A synchronous reactive extension for Hop**
+4. Gérard Berry and Manuel Serrano. **Hop and HipHop : Multitier web orchestration **. 2013.
 
 
