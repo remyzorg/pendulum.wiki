@@ -1,4 +1,3 @@
-
 # Pendulum's syntax
 
 ## Concrete syntax of the extension
