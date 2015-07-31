@@ -1,6 +1,6 @@
 ### Similar works
 
-The pendulum programming languages extension design is mainly based on Esterel's construction and semantics [1,2]. Some parts of the compiler are an implementation of the control flow graph technic detailed in [1]. The *interleaving* algorithm and ML code generation* are *home-made*.
+The pendulum programming languages extension design is mainly based on Esterel's constructions and semantics [1,2]. Some parts of the compiler are an implementation of the control flow graph technic detailed in [1]. The *interleaving* algorithm and ML code generation* are *home-made*.
 
 The global idea of synchronous web in a typed context is not new and inspired by two great softwares. ReactiveML [3] inspired us the typing part except it's a language itself, compiling to OCaml and not a synctactic extension. Moreover we prefere using the static compilation of concurrency beside the dynamic runtime.
 Hop and HipHop [4] 
