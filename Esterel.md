@@ -308,6 +308,15 @@ test_node q.id
 		-> endp
 ```
 
+### Run
+
+Run statement translates in two parts: 
+* Instantiation of the machine and initialisation of its environnement
+* Run the machine and test if it's paused or finished
+
+In GRC, it's two nodes : 
+* An instantiate Action
+* A `is_paused` test node which executes the machine on the given signals in the same time
 
 ## Interleaving nodes
 
