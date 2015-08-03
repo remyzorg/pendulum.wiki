@@ -14,4 +14,15 @@ The core language is completely compatible with vanilla OCaml compiler.
 
 **Please do not use pendulum for now, as it is an early prototype**
 
+# TODO
+
+* Run
+  * Generation of Instantiate_run ??
+  * The scheduling must take account of run
+    * We need the information of which signal can be emited
+      This is the outputs of the machine, and only the outputs can go out of a machine call
+    * We can had this informations by splitting the Run call in two parts : inputs and ouputs
+     * Watever happens, we trust the programmer and try to generate the code. The call to run will
+       not compile if the signals are not in the right order. So we can deduce who is input and who is output.
+  
 
