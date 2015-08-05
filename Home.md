@@ -18,6 +18,8 @@ The core language is completely compatible with vanilla OCaml compiler.
 
 * Run
   * Generation of Instantiate_run ??
+   * Missing generation of register for machine instantiation (have to give to Sync2ml.init the machine env)
+   * create a let binding for the setter of all the arguments of all the machines used
   * The scheduling must take account of run
     * We need the information of which signal can be emited
       This is the outputs of the machine, and only the outputs can go out of a machine call
