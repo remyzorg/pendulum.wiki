@@ -174,7 +174,7 @@ And eventually call the `step` in the for loop :
 
 ```ocaml
 let () = 
-  let (set_s1, set_s1), step = hw_loop ((), ()) in
+  let set_s1, set_s1, step = hw_loop ((), ()) in
   for i = 0 to 9 do
     if i mod 2 = then set_s1 ()    (* s1 is present only on even i *)
     else set_s2 ();                (* s2 is present only on odd i *)
@@ -182,3 +182,48 @@ let () =
     ignore (step ())
   done
 ```
+
+## Interface with js_of_ocaml
+
+In the state above, the only way to connect a reactive program to js events, is to call the step function 
+in the callback. For example, the following program take a `textarea` element and a `int * int` in parameter.
+
+```ocaml
+let%sync machine =
+  input checked, unchecked, request;
+  output reset;
+  loop begin
+    trap t begin (
+        await checked;
+        await request;
+        atom (print_endline !!request);
+        exit t;
+      ) || loop (present unchecked (exit t); pause)
+    end;
+    emit reset () ; pause
+  end
+
+```
+Then I must write the following boilerplate code 
+
+```ocaml 
+let set_checked, set_unchecked, set_request, get_reset, react =
+  machine ((), (), "", ())
+in
+checkbox_accept##.onclick := handler (fun ev ->
+  if Js.to_bool checkbox_accept##.checked then
+    set_checked ()
+  else
+    set_unchecked ();
+  ignore @@ react (); Js._true);
+
+request_button##.onclick := handler (fun ev ->
+  set_request (Js.to_string @@ text_content##.value);
+  ignore @@ react (); Js._true);
+
+);
+```
+
+The first statement is an obligation since it initialize the reactive program. However, in the second statement I always says the same thing : set the new signal value and call the step function. This part can be easily generated. That's why we propose the following syntax to bind to js events 
+
+...
