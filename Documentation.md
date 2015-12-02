@@ -32,6 +32,61 @@ program := inout_decls expr
 
 ```
 
+### Statements
+
+#### `nothing`
+
+Does nothing.
+
+#### `pause`
+Stops and wait for the next instant.
+
+#### `emit <sname> <ocaml-expr>`
+
+Sets the signal `<sname>` present for this instant in the environnement and
+assigns it the given OCaml value
+
+#### `present <sname> <expr> <expr>`
+
+Runs the first `<expr>` if the signal `<sname>` otherwise.
+
+#### `loop <expr>`
+
+Re-runs `<expr>` when it stops for ever. 
+
+#### `<expr> || <expr>`
+
+Runs the two expressions in parallele. Ends when the both end.
+
+#### `<expr> ; <expr>`
+
+Runs the first `<expr>` and then the second at the same instant the first ends.
+
+
+#### `signal <sname> <ocaml-expr> <expr>`
+
+Defines `sname` as a local signal with the given initial value in the expression `<expr>`
+
+#### `trap <label> <expr>`
+
+Jump at the end if `<expr>` runs `exit <label>`
+
+#### `exit <label>`
+
+See previous entry.
+
+#### `suspend <sname> <expr>`
+
+Pauses `<expr>` each instants `<sname>` is present.
+
+#### `atom <ocaml-expr>` or `!<ocaml-expr>`
+
+Runs the given instantaneous OCaml expression (seen as a side effet).
+
+#### `present <sname> <expr>`
+
+Same as `present <sname> <expr> nothing`
+
 ## Syntax's precedence rules
 
 The syntax's precedence rules follow those of OCaml corresponding expressions :
