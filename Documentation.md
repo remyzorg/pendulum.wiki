@@ -38,7 +38,7 @@ program := inout_decls statement
 
 ### Statements
 
-```
+*```
 nothing
 ```
 Does nothing.
