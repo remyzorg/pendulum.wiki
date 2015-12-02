@@ -43,6 +43,7 @@ nothing
 ```
 Does nothing.
 
+---
 
 ```
 pause
@@ -50,66 +51,77 @@ pause
 Stops and wait for the next instant.
 
 
+---
 ```
 emit <sname> <ocaml-expr>
 ```
 Sets the signal `<sname>` present for this instant in the environnement and
 assigns it the given OCaml value
 
+---
 ```
 present <presence_test_expr> <statement> <statement>
 ```
 
 Runs the first `<statement>` if the signal `<sname>` otherwise.
 
+---
 ```
 loop <statement>
 ```
 Re-runs `<statement>` when it stops for ever. 
 
 
+---
 ```
 <statement> || <statement>
 ```
 Runs the two statements in parallele. Ends when the both end.
 
 
+---
 ```
 <statement> ; <statement>
 ```
 Runs the first `<statement>` and then the second at the same instant the first ends.
 
 
+---
 ```
 signal <sname> <ocaml-expr> <statement>
 ```
 Defines `sname` as a local signal with the given initial value in the `<statement>`
 
 
+---
 ```
 trap <label> <statement>
 ```
 Jump at the end if `<statement>` runs `exit <label>`
 
 
+---
 ```
 exit <label>
 ```
 See previous entry.
 
 
+---
 ```
 suspend <presence_test_expr> <statement>
 ```
 Pauses `<statement>` each instants `<sname>` is present.
 
 
+---
 ```
 atom <ocaml-expr> or !<ocaml-expr>
 ```
 Runs the given instantaneous OCaml expression (seen as a side effet).
 
 
+---
 ```
 present <presence_test_expr> <statement>
 ```
