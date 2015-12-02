@@ -9,20 +9,20 @@ Pendulum's keywords are based on Esterel's keywords
 sname := <ocaml-expr-ident>
 label := <ocaml-expr-ident>
 
-expr :=
+sstatement :=
   | nothing
   | pause
   | emit <sname> <ocaml-expr>
-  | present <presence_test_expr> <expr> <expr>
-  | loop <expr>
-  | <expr> || <expr>
-  | <expr> ; <expr>
-  | signal <sname> <ocaml-expr> <expr>
-  | trap <label> <expr>
+  | present <presence_test_expr> <statement> <statement>
+  | loop <statement>
+  | <statement> || <statement>
+  | <statement> ; <statement>
+  | signal <sname> <ocaml-expr> <statement>
+  | trap <label> <statement>
   | exit <label>
-  | suspend <presence_test_expr> <expr>
+  | suspend <presence_test_expr> <statement>
   | (atom | !) <ocaml-expr>
-  | present <presence_test_expr> <expr> (* not kernel *)
+  | present <presence_test_expr> <statement> (* not kernel *)
 
 inout_decls :=
   | input sname `;` 
@@ -32,64 +32,64 @@ presence_test_expr :=
   | <sname> [& <ocaml-expr>]
   | <sname>##<sname> [& <ocaml-expr>]
 
-program := inout_decls expr
+program := inout_decls statement
 
 ```
 
 ### Statements
 
-#### `nothing`
+#### nothing
 
 Does nothing.
 
-#### `pause`
+#### pause
 Stops and wait for the next instant.
 
-#### `emit <sname> <ocaml-expr>`
+#### emit <sname> <ocaml-expr>
 
 Sets the signal `<sname>` present for this instant in the environnement and
 assigns it the given OCaml value
 
-#### `present <presence_test_expr> <expr> <expr>`
+#### present <presence_test_expr> <statement> <statement>
 
-Runs the first `<expr>` if the signal `<sname>` otherwise.
+Runs the first `<statement>` if the signal `<sname>` otherwise.
 
-#### `loop <expr>`
+#### loop <statement>
 
-Re-runs `<expr>` when it stops for ever. 
+Re-runs `<statement>` when it stops for ever. 
 
-#### `<expr> || <expr>`
+#### <statement> || <statement>
 
-Runs the two expressions in parallele. Ends when the both end.
+Runs the two statements in parallele. Ends when the both end.
 
-#### `<expr> ; <expr>`
+#### <statement> ; <statement>
 
-Runs the first `<expr>` and then the second at the same instant the first ends.
+Runs the first `<statement>` and then the second at the same instant the first ends.
 
 
-#### `signal <sname> <ocaml-expr> <expr>`
+#### signal <sname> <ocaml-expr> <statement>
 
-Defines `sname` as a local signal with the given initial value in the expression `<expr>`
+Defines `sname` as a local signal with the given initial value in the `<statement>`
 
-#### `trap <label> <expr>`
+#### trap <label> <statement>
 
-Jump at the end if `<expr>` runs `exit <label>`
+Jump at the end if `<statement>` runs `exit <label>`
 
-#### `exit <label>`
+#### exit <label>
 
 See previous entry.
 
-#### `suspend <presence_test_expr> <expr>`
+#### suspend <presence_test_expr> <statement>
 
-Pauses `<expr>` each instants `<sname>` is present.
+Pauses `<statement>` each instants `<sname>` is present.
 
-#### `atom <ocaml-expr>` or `!<ocaml-expr>`
+#### atom <ocaml-expr> or !<ocaml-expr>
 
 Runs the given instantaneous OCaml expression (seen as a side effet).
 
-#### `present <presence_test_expr> <expr>`
+#### present <presence_test_expr> <statement>
 
-Same as `present <sname> <expr> nothing`
+Same as `present <sname> <statement> nothing`
 
 ### Presence test expressions
 
@@ -111,7 +111,7 @@ loop
     print_string "hello";
   pause
 ```
-is incorrect. The expression inside `loop `must be parenthezised with `begin...end` or `(...)` and
+is incorrect. The statement inside `loop `must be parenthezised with `begin...end` or `(...)` and
 so does the `atom`
 ```ocaml
 loop begin
@@ -220,7 +220,7 @@ let () =
 ```
 
 You may want to play with your inputs in the reactive program. We use the reactive
-expression `present` which tests if the signal has been emited (or set present
+statement `present` which tests if the signal has been emited (or set present
 in the OCaml world) during this instant. If so, it executes the corresponding
 alternative. As you can see, you only have to write one alternative is the
 second does `nothing`.
