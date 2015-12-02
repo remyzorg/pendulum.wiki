@@ -21,7 +21,7 @@ expr :=
   | trap <label> <expr>
   | exit <label>
   | suspend <sname> <expr>
-  | atom <ocaml-expr>
+  | (atom | !) <ocaml-expr>
   | present <sname> <expr> (* not kernel *)
 
 inout_decls :=
