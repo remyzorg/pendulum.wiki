@@ -50,7 +50,7 @@ Stops and wait for the next instant.
 Sets the signal `<sname>` present for this instant in the environnement and
 assigns it the given OCaml value
 
-#### `present <sname> <expr> <expr>`
+#### `present <presence_test_expr> <expr> <expr>`
 
 Runs the first `<expr>` if the signal `<sname>` otherwise.
 
@@ -79,7 +79,7 @@ Jump at the end if `<expr>` runs `exit <label>`
 
 See previous entry.
 
-#### `suspend <sname> <expr>`
+#### `suspend <presence_test_expr> <expr>`
 
 Pauses `<expr>` each instants `<sname>` is present.
 
@@ -87,9 +87,19 @@ Pauses `<expr>` each instants `<sname>` is present.
 
 Runs the given instantaneous OCaml expression (seen as a side effet).
 
-#### `present <sname> <expr>`
+#### `present <presence_test_expr> <expr>`
 
 Same as `present <sname> <expr> nothing`
+
+### Presence test expressions
+
+```
+presence_test_expr :=
+  | <sname> [& <ocaml-expr>]
+  | <sname>##<sname> [& <ocaml-expr>]
+```
+
+You can add a guard to a presence test with the operator `&`
 
 ## Syntax's precedence rules
 
