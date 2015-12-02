@@ -13,20 +13,24 @@ expr :=
   | nothing
   | pause
   | emit <sname> <ocaml-expr>
-  | present <sname> <expr> <expr>
+  | present <presence_test_expr> <expr> <expr>
   | loop <expr>
   | <expr> || <expr>
   | <expr> ; <expr>
   | signal <sname> <ocaml-expr> <expr>
   | trap <label> <expr>
   | exit <label>
-  | suspend <sname> <expr>
+  | suspend <presence_test_expr> <expr>
   | (atom | !) <ocaml-expr>
-  | present <sname> <expr> (* not kernel *)
+  | present <presence_test_expr> <expr> (* not kernel *)
 
 inout_decls :=
   | input sname `;` 
   | input sname `;` inout_decls
+
+presence_test_expr :=
+  | <sname> [& <ocaml-expr>]
+  | <sname>##<sname> [& <ocaml-expr>]
 
 program := inout_decls expr
 
