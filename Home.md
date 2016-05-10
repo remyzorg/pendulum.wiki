@@ -5,7 +5,9 @@
 
 Description of the statements and statements of pendulum
 
-### [API]
+### API
+
+[API]
 
 How to write pendulum code in OCaml code with the syntax extension.
 
