@@ -1,5 +1,3 @@
-# Pendulum's syntax
-
 ## Concrete syntax of the extension
 
 Pendulum's keywords are based on Esterel's keywords
@@ -36,7 +34,7 @@ program := inout_decls statement
 
 ```
 
-### Statements
+### Statements informal semantic
 
 ```
 nothing
