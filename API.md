@@ -149,3 +149,5 @@ request_button##.onclick := handler (fun ev ->
 The first statement is an obligation since it initialize the reactive program. However, in the second statement I always says the same thing : set the new signal value and call the step function. This part can be easily generated. That's why we propose the following syntax to bind to js events 
 
 ...
+
+
