@@ -1,4 +1,4 @@
-### Similar works
+### Related works
 
 The pendulum programming languages extension design is mainly based on Esterel's constructions and semantics [1,2]. Some parts of the compiler are an implementation of the control flow graph technic detailed in [1]. The *interleaving* algorithm and ML code generation* are *home-made*.
 
