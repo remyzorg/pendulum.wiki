@@ -112,24 +112,24 @@ in the callback. For example, the following program take a `textarea` element an
 
 ```ocaml
 let%sync machine =
-  input checked, unchecked, request;
+  input checked, unchecked, intext;
   output reset;
   loop begin
     trap t begin (
         await checked;
-        await request;
-        atom (print_endline !!request);
+        await textin;
+        atom (print_endline !!textin);
         exit t;
       ) || loop (present unchecked (exit t); pause)
     end;
     emit reset () ; pause
   end
-
 ```
+
 Then I must write the following boilerplate code 
 
 ```ocaml 
-let set_checked, set_unchecked, set_request, get_reset, react =
+let (set_checked, set_unchecked, set_request, get_reset), react =
   machine ((), (), "", ())
 in
 checkbox_accept##.onclick := handler (fun ev ->
@@ -140,14 +140,34 @@ checkbox_accept##.onclick := handler (fun ev ->
   ignore @@ react (); Js._true);
 
 request_button##.onclick := handler (fun ev ->
-  set_request (Js.to_string @@ text_content##.value);
+  set_textin (Js.to_string @@ text_content##.value);
   ignore @@ react (); Js._true);
 
 );
 ```
 
-The first statement is an obligation since it initialize the reactive program. However, in the second statement I always says the same thing : set the new signal value and call the step function. This part can be easily generated. That's why we propose the following syntax to bind to js events 
+The first statement is an obligation since it initialize the reactive program. However, in the second statement I always says the same thing : set the new signal value and call the step function. This part can be easily generated. That's why pendulum proposes a syntax to automatically bind a Javascript event to a signal.
 
-...
+First of all, we have to replace input signals `checked` and `unchecked` by a Javascript element `checkbox`. We replace the text input signal by js element field.
+
+```ocaml
+let%sync machine =
+  input checkbox, field;
+  output reset;
+  loop begin
+    trap t begin (
+        await checkbox##onclick & checkbox##.checked = Js._true;
+        await request;
+        atom (print_endline !!request);
+        exit t;
+      ) || loop (
+          present (checkbox##onclick & not checkbox##.checked = Js._true) 
+              (exit t); 
+          pause)
+    end;
+    emit reset () ; pause
+  end
+```
+
 
 
