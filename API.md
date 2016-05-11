@@ -126,7 +126,7 @@ let%sync machine =
   end
 ```
 
-Then I must write the following boilerplate code 
+Then we must write the following boilerplate code 
 
 ```ocaml 
 let (set_checked, set_unchecked, set_request, get_reset), react =
@@ -148,26 +148,50 @@ request_button##.onclick := handler (fun ev ->
 
 The first statement is an obligation since it initialize the reactive program. However, in the second statement I always says the same thing : set the new signal value and call the step function. This part can be easily generated. That's why pendulum proposes a syntax to automatically bind a Javascript event to a signal.
 
-First of all, we have to replace input signals `checked` and `unchecked` by a Javascript element `checkbox`. We replace the text input signal by js element field.
+First of all, we have to replace input signals `checked` and `unchecked` by a
+Javascript checkbox `cb`. We replace the text input signal by the js element
+`field`. We can now use the syntax `elt##event` to test the presence of a signal
+binded to the event `event` on the element `elt`. The operator `##` comes from
+js_of_ocaml.
+
 
 ```ocaml
 let%sync machine =
-  input checkbox, field;
+  input (cb : inputElement Js.t);
+  input (sub : buttonElement Js.t);
+  input (field : inputElement Js.t);
   output reset;
+
   loop begin
     trap t begin (
-        await checkbox##onclick & checkbox##.checked = Js._true;
-        await request;
-        atom (print_endline !!request);
+        await (cb##onclick & cb##.checked = Js._true); (* wait for a check *)
+        await sub##onclick; (* wait for a check *)
+        !(Dom_html.window##alert (!!field)##.value);
         exit t;
-      ) || loop (
-          present (checkbox##onclick & not checkbox##.checked = Js._true) 
-              (exit t); 
-          pause)
+      ) || loop (present (cb##onclick & cb##.checked = Js._false) (exit t); pause)
     end;
     emit reset () ; pause
   end
 ```
 
+Writing `cb##onclick` generates the code that modify the element `cb` with a
+callback for the event `onclick`. This callback sets the signal as present in
+the next instant and triggers the reaction function :
 
+```ocaml
+cb##.onclick := handler (fun ev ->
+    set_cb_onclick ();
+    ignore @@ react ();
+    Js._true);
+```
+This code is executed when the initialization `machine` is called. So we don't need
+to write the previous boilerplate code to bind signals to events.
 
+So the initialization is only : 
+
+```ocaml
+let main _ =
+  let _ = machine (my_checkbox, my_button, my_text_content, ()) in
+  Js._false
+let () = Dom_html.(window##.onload := handler main)
+```
