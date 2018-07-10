@@ -117,7 +117,7 @@ let%sync machine =
   loop begin
     trap t begin (
         await checked;
-        await textin;
+        await intext;
         atom (print_endline !!textin);
         exit t;
       ) || loop (present unchecked (exit t); pause)
@@ -146,7 +146,7 @@ request_button##.onclick := handler (fun ev ->
 );
 ```
 
-The first statement is an obligation since it initialize the reactive program. However, in the second statement I always says the same thing : set the new signal value and call the step function. This part can be easily generated. That's why pendulum proposes a syntax to automatically bind a Javascript event to a signal.
+The first statement is an obligation since it initialize the reactive program. However, in the second statement I always say the same thing : set the new signal value and call the step function. This part can be easily generated. That's why pendulum proposes a syntax to automatically bind a Javascript event to a signal.
 
 First of all, we have to replace input signals `checked` and `unchecked` by a
 Javascript checkbox `cb`. We replace the text input signal by the js element
